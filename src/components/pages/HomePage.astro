@@ -18,7 +18,6 @@ const contactPath = getLocalizedPath('contact', locale);
 <BaseLayout title={t('nav.home')} description={t('seo.home.description')} pageName="home">
   <!-- Hero Section -->
   <section class="relative bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 overflow-hidden">
-    <div class="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5"></div>
     <div class="container-narrow relative py-24 md:py-36 lg:py-44">
       <div class="max-w-3xl">
         <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary-800/50 border border-primary-700/30 mb-6">
@@ -106,9 +105,42 @@ const contactPath = getLocalizedPath('contact', locale);
     </div>
   </section>
 
+  <!-- Technologies -->
+  <section class="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <div class="container-narrow">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">{t('home.tech.label')}</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">{t('home.tech.title')}</h2>
+        <p class="text-gray-500 dark:text-gray-400">{t('home.tech.subtitle')}</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 md:gap-8 items-start justify-items-center">
+        {[
+          { src: '/tech/zigbee.svg', name: 'Zigbee', wide: false },
+          { src: '/tech/matter.svg', name: 'Matter', wide: true },
+          { src: '/tech/zwave.svg', name: 'Z-Wave', wide: true },
+          { src: '/tech/modbus.svg', name: 'Modbus', wide: true },
+          { src: '/tech/mqtt.svg', name: 'MQTT', wide: false },
+          { src: '/tech/homeassistant.svg', name: 'Home Assistant', wide: false },
+          { src: '/tech/nodered.svg', name: 'Node-RED', wide: false },
+          { src: '/tech/googlehome.svg', name: 'Google Home', wide: false },
+          { src: '/tech/applehome.svg', name: 'Apple HomeKit', wide: false },
+          { src: '/tech/sonos.svg', name: 'Sonos', wide: false },
+          { src: '/tech/tplink.svg', name: 'TP-Link', wide: false },
+          { src: '/tech/mikrotik.svg', name: 'MikroTik', wide: false },
+        ].map((tech) => (
+          <div class="flex flex-col items-center text-center group w-28">
+            <div class="flex items-center justify-center w-24 h-20 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 dark:invert dark:group-hover:invert-0">
+              <img src={tech.src} alt={tech.name} class={`object-contain ${tech.wide ? 'w-24 h-20' : 'w-16 h-16'}`} loading="lazy" />
+            </div>
+            <span class="mt-2 text-s font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">{tech.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- CTA Section -->
   <section class="section-padding bg-gradient-to-br from-primary-600 to-primary-800 relative overflow-hidden">
-    <div class="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
     <div class="container-narrow relative text-center">
       <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">{t('home.cta.title')}</h2>
       <p class="text-lg text-primary-100 mb-10 max-w-2xl mx-auto">{t('home.cta.subtitle')}</p>

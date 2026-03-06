@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocale, useTranslations, getLocalizedPath } from '../../i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const contactPath = getLocalizedPath('contact', locale);
+---
+
+<BaseLayout title={t('calc.hero.title')} description={t('seo.calculator.description')} pageName="calculator">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-primary-950 to-primary-900 py-20 md:py-28">
+    <div class="container-narrow text-center">
+      <p class="text-sm font-semibold text-primary-300 uppercase tracking-wider mb-3">{t('calc.hero.label')}</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">{t('calc.hero.title')}</h1>
+      <p class="text-lg text-primary-200 max-w-2xl mx-auto">{t('calc.hero.subtitle')}</p>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+        <!-- Form -->
+        <div class="lg:col-span-3">
+          <div class="space-y-8">
+            <!-- Property type -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-3">{t('calc.form.type')}</label>
+              <div class="grid grid-cols-2 gap-3" id="calc-type">
+                <button type="button" data-value="house" class="calc-type-btn active px-4 py-3 rounded-lg border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 font-medium text-sm transition-all">
+                  {t('calc.form.typeHouse')}
+                </button>
+                <button type="button" data-value="apartment" class="calc-type-btn px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 font-medium text-sm hover:border-primary-300 transition-all">
+                  {t('calc.form.typeApartment')}
+                </button>
+              </div>
+            </div>
+
+            <!-- Area -->
+            <div>
+              <label for="calc-area" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">{t('calc.form.area')}</label>
+              <input type="range" id="calc-area" min="30" max="500" value="120" step="10"
+                class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary-600" />
+              <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400 mt-1">
+                <span>30 m²</span>
+                <span id="calc-area-value" class="font-semibold text-primary-600 dark:text-primary-400">120 m²</span>
+                <span>500 m²</span>
+              </div>
+            </div>
+
+            <!-- Rooms -->
+            <div>
+              <label for="calc-rooms" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">{t('calc.form.rooms')}</label>
+              <input type="range" id="calc-rooms" min="1" max="20" value="5" step="1"
+                class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary-600" />
+              <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400 mt-1">
+                <span>1</span>
+                <span id="calc-rooms-value" class="font-semibold text-primary-600 dark:text-primary-400">5</span>
+                <span>20</span>
+              </div>
+            </div>
+
+            <!-- Floors -->
+            <div>
+              <label for="calc-floors" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">{t('calc.form.floors')}</label>
+              <input type="range" id="calc-floors" min="1" max="4" value="2" step="1"
+                class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary-600" />
+              <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400 mt-1">
+                <span>1</span>
+                <span id="calc-floors-value" class="font-semibold text-primary-600 dark:text-primary-400">2</span>
+                <span>4</span>
+              </div>
+            </div>
+
+            <!-- Automation level -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-3">{t('calc.form.level')}</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="calc-level">
+                <button type="button" data-value="basic" class="calc-level-btn px-4 py-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-left hover:border-primary-300 transition-all">
+                  <span class="block font-semibold text-gray-900 dark:text-white text-sm">{t('calc.form.levelBasic')}</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400 mt-1">{t('calc.form.levelBasicDesc')}</span>
+                </button>
+                <button type="button" data-value="standard" class="calc-level-btn active px-4 py-4 rounded-lg border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/30 text-left transition-all">
+                  <span class="block font-semibold text-primary-700 dark:text-primary-300 text-sm">{t('calc.form.levelStandard')}</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400 mt-1">{t('calc.form.levelStandardDesc')}</span>
+                </button>
+                <button type="button" data-value="premium" class="calc-level-btn px-4 py-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-left hover:border-primary-300 transition-all">
+                  <span class="block font-semibold text-gray-900 dark:text-white text-sm">{t('calc.form.levelPremium')}</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400 mt-1">{t('calc.form.levelPremiumDesc')}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-900 dark:text-white mb-3">{t('calc.services')}</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="calc-services">
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="lighting" checked class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceLighting')}</span>
+                </label>
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="security" checked class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceSecurity')}</span>
+                </label>
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="heating" class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceHeating')}</span>
+                </label>
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="multimedia" class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceMultimedia')}</span>
+                </label>
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="energy" class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceEnergy')}</span>
+                </label>
+                <label class="flex items-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary-300 transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50 dark:has-[:checked]:bg-primary-900/30">
+                  <input type="checkbox" value="shading" class="calc-service accent-primary-600" />
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{t('calc.serviceShading')}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="lg:col-span-2">
+          <div class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-6">{t('calc.result.title')}</h2>
+            <div class="text-center mb-6">
+              <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">{t('calc.result.from')}</div>
+              <div id="calc-price-low" class="text-4xl font-extrabold text-primary-600 dark:text-primary-400">185 000</div>
+              <div class="text-sm text-gray-500 dark:text-gray-400 my-2">{t('calc.result.to')}</div>
+              <div id="calc-price-high" class="text-4xl font-extrabold text-primary-600 dark:text-primary-400">295 000</div>
+              <div class="text-lg font-semibold text-gray-500 dark:text-gray-400 mt-1">{t('calc.result.currency')}</div>
+            </div>
+
+            <div class="border-t border-gray-100 dark:border-gray-700 pt-4 mb-6">
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{t('calc.result.includes')}</p>
+              <ul class="space-y-2">
+                <li class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                  <svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  {t('calc.result.material')}
+                </li>
+                <li class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                  <svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  {t('calc.result.installation')}
+                </li>
+                <li class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                  <svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  {t('calc.result.design')}
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-xs text-gray-400 dark:text-gray-500 mb-6">{t('calc.result.note')}</p>
+
+            <a id="calc-cta" href={contactPath}
+              class="block w-full text-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-lg transition-colors">
+              {t('calc.result.cta')}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initCalculator() {
+    const areaSlider = document.getElementById('calc-area') as HTMLInputElement;
+    const roomsSlider = document.getElementById('calc-rooms') as HTMLInputElement;
+    const floorsSlider = document.getElementById('calc-floors') as HTMLInputElement;
+    const areaValue = document.getElementById('calc-area-value');
+    const roomsValue = document.getElementById('calc-rooms-value');
+    const floorsValue = document.getElementById('calc-floors-value');
+    const priceLow = document.getElementById('calc-price-low');
+    const priceHigh = document.getElementById('calc-price-high');
+
+    if (!areaSlider || !roomsSlider || !floorsSlider) return;
+
+    let propertyType = 'house';
+    let level = 'standard';
+
+    // Property type buttons
+    document.querySelectorAll('.calc-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-type-btn').forEach(b => {
+          b.classList.remove('active', 'border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30', 'text-primary-700', 'dark:text-primary-300');
+          b.classList.add('border-gray-200', 'dark:border-gray-700', 'text-gray-600', 'dark:text-gray-400');
+        });
+        btn.classList.add('active', 'border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30', 'text-primary-700', 'dark:text-primary-300');
+        btn.classList.remove('border-gray-200', 'dark:border-gray-700', 'text-gray-600', 'dark:text-gray-400');
+        propertyType = (btn as HTMLElement).dataset.value || 'house';
+        calculate();
+      });
+    });
+
+    // Level buttons
+    document.querySelectorAll('.calc-level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-level-btn').forEach(b => {
+          b.classList.remove('active', 'border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30');
+          b.classList.add('border-gray-200', 'dark:border-gray-700');
+          const label = b.querySelector('span:first-child');
+          if (label) {
+            label.classList.remove('text-primary-700', 'dark:text-primary-300');
+            label.classList.add('text-gray-900', 'dark:text-white');
+          }
+        });
+        btn.classList.add('active', 'border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30');
+        btn.classList.remove('border-gray-200', 'dark:border-gray-700');
+        const label = btn.querySelector('span:first-child');
+        if (label) {
+          label.classList.add('text-primary-700', 'dark:text-primary-300');
+          label.classList.remove('text-gray-900', 'dark:text-white');
+        }
+        level = (btn as HTMLElement).dataset.value || 'standard';
+        calculate();
+      });
+    });
+
+    // Sliders
+    areaSlider.addEventListener('input', () => { if (areaValue) areaValue.textContent = areaSlider.value + ' m²'; calculate(); });
+    roomsSlider.addEventListener('input', () => { if (roomsValue) roomsValue.textContent = roomsSlider.value; calculate(); });
+    floorsSlider.addEventListener('input', () => { if (floorsValue) floorsValue.textContent = floorsSlider.value; calculate(); });
+
+    // Services
+    document.querySelectorAll('.calc-service').forEach(cb => {
+      cb.addEventListener('change', calculate);
+    });
+
+    function calculate() {
+      const area = parseInt(areaSlider.value);
+      const rooms = parseInt(roomsSlider.value);
+      const floors = parseInt(floorsSlider.value);
+      const services = document.querySelectorAll('.calc-service:checked').length;
+
+      // Base price per m² depending on level
+      const basePricePerM2: Record<string, [number, number]> = {
+        basic: [800, 1400],
+        standard: [1400, 2200],
+        premium: [2200, 3800],
+      };
+
+      // Property type multiplier
+      const typeMultiplier: Record<string, number> = {
+        house: 1.0,
+        apartment: 0.85,
+      };
+
+      const [lowPerM2, highPerM2] = basePricePerM2[level] || basePricePerM2.standard;
+      const typeMult = typeMultiplier[propertyType] || 1.0;
+
+      // Floor multiplier (more floors = more infrastructure)
+      const floorMult = 1 + (floors - 1) * 0.1;
+
+      // Service multiplier (more services = higher cost)
+      const serviceMult = 0.6 + services * 0.15;
+
+      // Room bonus (each room adds fixed cost for switches, sensors etc.)
+      const roomBonus = rooms * 3500;
+
+      let low = Math.round((area * lowPerM2 * typeMult * floorMult * serviceMult + roomBonus) / 5000) * 5000;
+      let high = Math.round((area * highPerM2 * typeMult * floorMult * serviceMult + roomBonus) / 5000) * 5000;
+
+      // Minimum
+      if (low < 25000) low = 25000;
+      if (high < 45000) high = 45000;
+
+      if (priceLow) priceLow.textContent = low.toLocaleString('cs-CZ');
+      if (priceHigh) priceHigh.textContent = high.toLocaleString('cs-CZ');
+
+      // Update CTA link with calculator params
+      const cta = document.getElementById('calc-cta') as HTMLAnchorElement;
+      if (cta) {
+        const baseHref = cta.getAttribute('href')?.split('?')[0] || '';
+        const checkedServices = Array.from(document.querySelectorAll('.calc-service:checked')).map(cb => (cb as HTMLInputElement).value);
+        const params = new URLSearchParams({
+          from: 'calc',
+          type: propertyType,
+          area: String(area),
+          rooms: String(rooms),
+          floors: String(floors),
+          level: level,
+          services: checkedServices.join(','),
+          priceLow: String(low),
+          priceHigh: String(high),
+        });
+        cta.href = `${baseHref}?${params.toString()}`;
+      }
+    }
+
+    calculate();
+  }
+
+  document.addEventListener('astro:page-load', initCalculator);
+  initCalculator();
+</script>

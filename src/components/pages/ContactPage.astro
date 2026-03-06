@@ -68,6 +68,7 @@ const contactPath = getLocalizedPath('contact', locale);
               <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('contact.form.message')}</label>
               <textarea id="message" name="message" rows="5" required placeholder={t('contact.form.placeholder.message')}
                 class="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition resize-none"></textarea>
+              <input type="hidden" id="calc-data" name="calc_data" value="" />
             </div>
             <button type="submit" id="submit-btn" class="btn-accent w-full sm:w-auto text-base" data-label={t('contact.form.submit')} data-sending={t('contact.form.sending')}>
               {t('contact.form.submit')}
@@ -135,6 +136,54 @@ const contactPath = getLocalizedPath('contact', locale);
   </section>
 
   <script>
+    // Prefill from calculator
+    function prefillFromCalculator() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('from') !== 'calc') return;
+
+      const typeLabels: Record<string, string> = { house: 'Dům/Dom', apartment: 'Byt' };
+      const levelLabels: Record<string, string> = { basic: 'Základní/Základná', standard: 'Standardní/Štandardná', premium: 'Prémiová' };
+      const serviceLabels: Record<string, string> = {
+        lighting: 'Osvětlení', security: 'Zabezpečení', heating: 'Vytápění',
+        multimedia: 'Multimédia', energy: 'Energetika', shading: 'Stínění'
+      };
+
+      const type = params.get('type') || '';
+      const area = params.get('area') || '';
+      const rooms = params.get('rooms') || '';
+      const floors = params.get('floors') || '';
+      const level = params.get('level') || '';
+      const services = params.get('services')?.split(',').filter(Boolean) || [];
+      const priceLow = Number(params.get('priceLow') || 0).toLocaleString('cs-CZ');
+      const priceHigh = Number(params.get('priceHigh') || 0).toLocaleString('cs-CZ');
+
+      const lines = [
+        `--- Z kalkulačky / From calculator ---`,
+        `Typ: ${typeLabels[type] || type}`,
+        `Plocha: ${area} m²`,
+        `Místnosti: ${rooms}`,
+        `Podlaží: ${floors}`,
+        `Úroveň: ${levelLabels[level] || level}`,
+        `Služby: ${services.map(s => serviceLabels[s] || s).join(', ')}`,
+        `Odhad: ${priceLow} – ${priceHigh} Kč`,
+        `---`,
+        '',
+      ];
+
+      const message = document.getElementById('message') as HTMLTextAreaElement;
+      if (message) message.value = lines.join('\n');
+
+      const calcData = document.getElementById('calc-data') as HTMLInputElement;
+      if (calcData) calcData.value = params.toString();
+
+      // Select "automation" service as closest match
+      const service = document.getElementById('service') as HTMLSelectElement;
+      if (service) service.value = 'automation';
+    }
+
+    prefillFromCalculator();
+    document.addEventListener('astro:page-load', prefillFromCalculator);
+
     const form = document.getElementById('contact-form') as HTMLFormElement;
     const btn = document.getElementById('submit-btn') as HTMLButtonElement;
     const successEl = document.getElementById('form-success')!;

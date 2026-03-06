@@ -24,7 +24,9 @@ export function getNavLinks(locale: Locale) {
     { label: t('nav.services'), href: getLocalizedPath('services', locale) },
     { label: t('nav.projects'), href: getLocalizedPath('projects', locale) },
     { label: t('nav.about'), href: getLocalizedPath('about', locale) },
-    { label: t('nav.blog'), href: getLocalizedPath('blog', locale) },
+    // { label: t('nav.blog'), href: getLocalizedPath('blog', locale) },
+    { label: t('nav.calculator'), href: getLocalizedPath('calculator', locale) },
+    { label: t('nav.faq'), href: getLocalizedPath('faq', locale) },
     { label: t('nav.contact'), href: getLocalizedPath('contact', locale) },
   ];
 }
