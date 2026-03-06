@@ -1,0 +1,50 @@
+---
+import { languages, localeLabels, type Locale } from '../i18n/ui';
+import { getLocale, getAlternateLinks } from '../i18n/utils';
+
+export interface Props {
+  pageName: string;
+}
+
+const { pageName } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const links = getAlternateLinks(pageName);
+---
+
+<div class="relative" data-lang-switcher>
+  <button
+    class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
+    aria-label="Switch language"
+  >
+    <span>{localeLabels[locale]}</span>
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+  <div class="absolute right-0 top-full mt-1 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-lg shadow-lg py-1 hidden min-w-[120px] z-50" data-lang-dropdown>
+    {links.map((link) => (
+      <a
+        href={link.href}
+        class:list={[
+          'block px-4 py-2 text-sm transition-colors',
+          link.locale === locale
+            ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950 font-medium'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800',
+        ]}
+      >
+        {languages[link.locale]}
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-lang-switcher]').forEach((switcher) => {
+    const btn = switcher.querySelector('button');
+    const dropdown = switcher.querySelector('[data-lang-dropdown]');
+    btn?.addEventListener('click', () => dropdown?.classList.toggle('hidden'));
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target as Node)) dropdown?.classList.add('hidden');
+    });
+  });
+</script>

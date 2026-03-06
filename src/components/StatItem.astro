@@ -1,0 +1,13 @@
+---
+export interface Props {
+  label: string;
+  value: string;
+}
+
+const { label, value } = Astro.props;
+---
+
+<div class="text-center">
+  <div class="text-3xl md:text-4xl font-extrabold text-primary-600 dark:text-primary-400">{value}</div>
+  <div class="mt-1 text-sm text-gray-500 dark:text-gray-400 font-medium">{label}</div>
+</div>
