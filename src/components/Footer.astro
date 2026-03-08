@@ -101,8 +101,8 @@ const companyLinks = [
         &copy; {currentYear} HOMIQ Systems. {t('footer.rights')}
       </p>
       <div class="flex gap-6 text-sm text-gray-500">
-        <a href="/privacy-policy" class="hover:text-gray-300 transition-colors">{t('footer.privacy')}</a>
-        <a href="/terms" class="hover:text-gray-300 transition-colors">{t('footer.terms')}</a>
+        <a href={getLocalizedPath('privacy', locale)} class="hover:text-gray-300 transition-colors">{t('footer.privacy')}</a>
+        <a href={getLocalizedPath('terms', locale)} class="hover:text-gray-300 transition-colors">{t('footer.terms')}</a>
       </div>
     </div>
   </div>

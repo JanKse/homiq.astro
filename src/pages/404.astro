@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocale, useTranslations, getLocalizedPath } from '../i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<BaseLayout title={t('404.title')} description={t('404.description')} pageName="404">
+  <section class="min-h-[60vh] flex items-center justify-center">
+    <div class="container-narrow text-center py-20">
+      <p class="text-8xl md:text-9xl font-extrabold text-primary-600 dark:text-primary-400 mb-4">404</p>
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{t('404.heading')}</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-10">{t('404.text')}</p>
+      <a href={getLocalizedPath('home', locale)} class="btn-primary text-base">
+        {t('404.button')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

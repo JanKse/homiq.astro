@@ -39,8 +39,8 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'lighting', icon: '💡', title: 'Chytré osvětlení',
       description: 'Automatické řízení světel podle denního světla a přítomnosti osob.',
-      detailedDescription: 'Automatizované řízení světel podle denního světla, přítomnosti osob a osobních preferencí. Nastavte si scény pro různé situace – práce, relax, večeře, film. Podporujeme systémy Loxone, KNX, Philips Hue a další.',
-      features: ['Automatické stmívání', 'Scény a nálady', 'Ovládání hlasem', 'Úspora až 40 % energie'],
+      detailedDescription: 'Automatizované řízení světel podle denního světla, přítomnosti osob a osobních preferencí. Nastavte si scény pro různé situace – práce, relax, večeře, film. Vše řízené přes Home Assistant s podporou Zigbee, Philips Hue a dalších.',
+      features: ['Automatické stmívání', 'Scény a nálady', 'Ovládání hlasem', 'Úspora energie až 40 %'],
     },
     {
       id: 'security', icon: '🔒', title: 'Zabezpečení & kamery',
@@ -57,7 +57,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'multimedia', icon: '🎵', title: 'Multimédia & audio',
       description: 'Multi-room audio, domácí kino a centrální ovládání médií.',
-      detailedDescription: 'Multi-room audio systémy, domácí kino, distribuce videa a centrální ovládání všech médií. Sonos, Denon HEOS či profesionální embedded řešení.',
+      detailedDescription: 'Multi-room audio systémy, domácí kino, distribuce videa a centrální ovládání všech médií. Sonos, Denon HEOS či jiné systémy integrované přes Home Assistant.',
       features: ['Multi-room audio', 'Domácí kino', 'Distribuce videa', 'Hlasové ovládání'],
     },
     {
@@ -69,7 +69,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'automation', icon: '🏠', title: 'Kompletní automatizace',
       description: 'Žaluzie, brány, zavlažování – vše z jedné aplikace.',
-      detailedDescription: 'Centrální ovládání žaluzií, bran, zavlažování, bazénové techniky a všech smart zařízení z jedné aplikace nebo hlasem přes Google/Alexa/Siri.',
+      detailedDescription: 'Centrální ovládání žaluzií, bran, zavlažování, bazénové techniky a všech smart zařízení z Home Assistant aplikace nebo hlasem přes Google/Alexa/Siri.',
       features: ['Motorizované žaluzie', 'Automatická brána', 'Chytré zavlažování', 'Hlasové asistenty'],
     },
   ],
@@ -77,8 +77,8 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'lighting', icon: '💡', title: 'Inteligentné osvetlenie',
       description: 'Automatické riadenie svetiel podľa denného svetla a prítomnosti osôb.',
-      detailedDescription: 'Automatizované riadenie svetiel podľa denného svetla, prítomnosti osôb a osobných preferencií. Nastavte si scény pre rôzne situácie – práca, relax, večera, film. Podporujeme systémy Loxone, KNX, Philips Hue a ďalšie.',
-      features: ['Automatické stmievanie', 'Scény a nálady', 'Ovládanie hlasom', 'Úspora až 40 % energie'],
+      detailedDescription: 'Automatizované riadenie svetiel podľa denného svetla, prítomnosti osôb a osobných preferencií. Nastavte si scény pre rôzne situácie – práca, relax, večera, film. Všetko riadené cez Home Assistant s podporou Zigbee, Philips Hue a ďalších.',
+      features: ['Automatické stmievanie', 'Scény a nálady', 'Ovládanie hlasom', 'Úspora energie až 40 %'],
     },
     {
       id: 'security', icon: '🔒', title: 'Zabezpečenie & kamery',
@@ -95,7 +95,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'multimedia', icon: '🎵', title: 'Multimédiá & audio',
       description: 'Multi-room audio, domáce kino a centrálne ovládanie médií.',
-      detailedDescription: 'Multi-room audio systémy, domáce kino, distribúcia videa a centrálne ovládanie všetkých médií. Sonos, Denon HEOS, či profesionálne embedded riešenia.',
+      detailedDescription: 'Multi-room audio systémy, domáce kino, distribúcia videa a centrálne ovládanie všetkých médií. Sonos, Denon HEOS, či iné systémy integrované cez Home Assistant.',
       features: ['Multi-room audio', 'Domáce kino', 'Distribúcia videa', 'Hlasové ovládanie'],
     },
     {
@@ -107,7 +107,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'automation', icon: '🏠', title: 'Kompletná automatizácia',
       description: 'Žalúzie, brány, zavlažovanie – všetko z jednej aplikácie.',
-      detailedDescription: 'Centrálne ovládanie žalúzií, brán, zavlažovania, bazénovej techniky a všetkých smart zariadení z jednej aplikácie alebo hlasom cez Google/Alexa/Siri.',
+      detailedDescription: 'Centrálne ovládanie žalúzií, brán, zavlažovania, bazénovej techniky a všetkých smart zariadení z Home Assistant aplikácie alebo hlasom cez Google/Alexa/Siri.',
       features: ['Motorizované žalúzie', 'Automatická brána', 'Smart zavlažovanie', 'Hlasové asistenty'],
     },
   ],
@@ -115,7 +115,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'lighting', icon: '💡', title: 'Smart Lighting',
       description: 'Automated light control based on daylight and occupancy.',
-      detailedDescription: 'Automated light control based on daylight, occupancy, and personal preferences. Set scenes for different situations – work, relax, dinner, movie. We support Loxone, KNX, Philips Hue, and more.',
+      detailedDescription: 'Automated light control based on daylight, occupancy, and personal preferences. Set scenes for different situations – work, relax, dinner, movie. All managed through Home Assistant with Zigbee, Philips Hue, and more.',
       features: ['Automatic dimming', 'Scenes & moods', 'Voice control', 'Up to 40% energy savings'],
     },
     {
@@ -133,7 +133,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'multimedia', icon: '🎵', title: 'Multimedia & Audio',
       description: 'Multi-room audio, home cinema, and central media control.',
-      detailedDescription: 'Multi-room audio systems, home cinema, video distribution, and central control of all media. Sonos, Denon HEOS, or professional embedded solutions.',
+      detailedDescription: 'Multi-room audio systems, home cinema, video distribution, and central control of all media. Sonos, Denon HEOS, or other systems integrated through Home Assistant.',
       features: ['Multi-room audio', 'Home cinema', 'Video distribution', 'Voice control'],
     },
     {
@@ -145,7 +145,7 @@ const services: Record<Locale, ServiceItem[]> = {
     {
       id: 'automation', icon: '🏠', title: 'Complete Automation',
       description: 'Blinds, gates, irrigation – all from one app.',
-      detailedDescription: 'Central control of blinds, gates, irrigation, pool technology, and all smart devices from one app or voice via Google/Alexa/Siri.',
+      detailedDescription: 'Central control of blinds, gates, irrigation, pool technology, and all smart devices from the Home Assistant app or voice via Google/Alexa/Siri.',
       features: ['Motorized blinds', 'Automatic gates', 'Smart irrigation', 'Voice assistants'],
     },
   ],
@@ -153,28 +153,13 @@ const services: Record<Locale, ServiceItem[]> = {
 
 const projects: Record<Locale, ProjectItem[]> = {
   cs: [
-    { title: 'Rodinný dům, Brno', category: 'Kompletní automatizace', description: 'Komplexní smart home realizace rodinného domu – osvětlení, vytápění, zabezpečení a multiroom audio.', tags: ['Loxone', 'KNX', 'Sonos'] },
-    { title: 'Penthouse, Praha', category: 'Osvětlení & multimédia', description: 'Luxusní penthouse s inteligentním osvětlením, domácím kinem a automatizovanými žaluziemi.', tags: ['DALI', 'Control4', 'Lutron'] },
-    { title: 'Novostavba, Ostrava', category: 'Energetický management', description: 'Energeticky úsporný dům s fotovoltaikou, bateriovým úložištěm a inteligentním řízením spotřeby.', tags: ['Fotovoltaika', 'Baterie', 'Smart Grid'] },
-    { title: 'Vila, Olomouc', category: 'Zabezpečení', description: 'Kompletní zabezpečovací systém s IP kamerami, přístupovým systémem a napojením na PCO.', tags: ['IP kamery', 'Přístupový systém', 'PCO'] },
-    { title: 'Byt, Brno', category: 'Osvětlení & vytápění', description: 'Rekonstrukce bytu s inteligentními termostaty a automatizovaným osvětlením v každé místnosti.', tags: ['Loxone', 'Zónové vytápění', 'LED'] },
-    { title: 'Kanceláře, Plzeň', category: 'Komerční automatizace', description: 'Smart office řešení s řízením osvětlení, klimatizace a přístupovým systémem pro 200+ zaměstnanců.', tags: ['KNX', 'BMS', 'Přístupový systém'] },
+    { title: 'Demo: Chytrá domácnost s Home Assistant', category: 'Ukázka', description: 'Naše demo prostředí – kompletní smart home řešení postavené na Home Assistant. Osvětlení, senzory, automatizace a hlasové ovládání.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
   sk: [
-    { title: 'Rodinný dom, Brno', category: 'Kompletná automatizácia', description: 'Komplexná smart home realizácia rodinného domu – osvetlenie, kúrenie, zabezpečenie a multiroom audio.', tags: ['Loxone', 'KNX', 'Sonos'] },
-    { title: 'Penthouse, Praha', category: 'Osvetlenie & multimédiá', description: 'Luxusný penthouse s inteligentným osvetlením, domácim kinom a automatizovanými žalúziami.', tags: ['DALI', 'Control4', 'Lutron'] },
-    { title: 'Novostavba, Ostrava', category: 'Energetický manažment', description: 'Energeticky úsporný dom s fotovoltaikou, batériovým úložiskom a inteligentným riadením spotreby.', tags: ['Fotovoltaika', 'Batérie', 'Smart Grid'] },
-    { title: 'Vila, Olomouc', category: 'Zabezpečenie', description: 'Kompletný zabezpečovací systém s IP kamerami, prístupovým systémom a napojením na PCO.', tags: ['IP kamery', 'Prístupový systém', 'PCO'] },
-    { title: 'Byt, Brno', category: 'Osvetlenie & kúrenie', description: 'Rekonštrukcia bytu s inteligentnými termostatmi a automatizovaným osvetlením v každej miestnosti.', tags: ['Loxone', 'Zónové kúrenie', 'LED'] },
-    { title: 'Kancelárie, Plzeň', category: 'Komerčná automatizácia', description: 'Smart office riešenie s riadením osvetlenia, klimatizácie a prístupovým systémom pre 200+ zamestnancov.', tags: ['KNX', 'BMS', 'Prístupový systém'] },
+    { title: 'Demo: Inteligentná domácnosť s Home Assistant', category: 'Ukážka', description: 'Naše demo prostredie – kompletné smart home riešenie postavené na Home Assistant. Osvetlenie, senzory, automatizácia a hlasové ovládanie.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
   en: [
-    { title: 'Family House, Brno', category: 'Complete Automation', description: 'Comprehensive smart home installation – lighting, heating, security, and multi-room audio.', tags: ['Loxone', 'KNX', 'Sonos'] },
-    { title: 'Penthouse, Prague', category: 'Lighting & Multimedia', description: 'Luxury penthouse with intelligent lighting, home cinema, and automated blinds.', tags: ['DALI', 'Control4', 'Lutron'] },
-    { title: 'New Build, Ostrava', category: 'Energy Management', description: 'Energy-efficient home with photovoltaics, battery storage, and smart consumption management.', tags: ['Photovoltaics', 'Batteries', 'Smart Grid'] },
-    { title: 'Villa, Olomouc', category: 'Security', description: 'Complete security system with IP cameras, access control, and professional monitoring.', tags: ['IP Cameras', 'Access Control', 'Monitoring'] },
-    { title: 'Apartment, Brno', category: 'Lighting & Heating', description: 'Apartment renovation with smart thermostats and automated lighting in every room.', tags: ['Loxone', 'Zone Heating', 'LED'] },
-    { title: 'Office Space, Plzeň', category: 'Commercial Automation', description: 'Smart office solution with lighting, HVAC, and access system for 200+ employees.', tags: ['KNX', 'BMS', 'Access Control'] },
+    { title: 'Demo: Smart Home with Home Assistant', category: 'Showcase', description: 'Our demo environment – a complete smart home solution built on Home Assistant. Lighting, sensors, automation, and voice control.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
 };
 
@@ -198,22 +183,25 @@ const testimonials: Record<Locale, TestimonialItem[]> = {
 
 const howItWorks: Record<Locale, HowItWorksStep[]> = {
   cs: [
-    { number: '01', title: 'Konzultace', description: 'Zjistíme vaše potřeby, zmapujeme prostor a probereme možnosti. Bez závazků a zdarma.' },
-    { number: '02', title: 'Návrh', description: 'Vytvoříme detailní projekt se specifikací technologií, rozpočtem a harmonogramem realizace.' },
-    { number: '03', title: 'Realizace', description: 'Profesionální instalace našimi zkušenými techniky. Čistá práce, dodržení termínů a precizní provedení.' },
-    { number: '04', title: 'Podpora', description: 'Nepřetržitá technická podpora, pravidelná údržba systémů a aktualizace dle nových technologií.' },
+    { number: '01', title: 'Úvod. konzultace', description: 'Setkáme se u vás doma nebo online. Probereme váš životní styl, identifikujeme prostory k automatizaci a vysvětlíme možnosti bez technického žargonu.' },
+    { number: '02', title: 'Návrh řešení', description: 'Připravíme návrh řešení přesně na míru vašemu domovu. Detailní plán systému, optimální zařízení v rámci rozpočtu a transparentní cenová kalkulace.' },
+    { number: '03', title: 'Instalace', description: 'Profesionální instalace s minimálním zásahem do interiéru. Certifikované komponenty, čistota během realizace a otestování každé funkce před předáním.' },
+    { number: '04', title: 'Zaškolení', description: 'Po dokončení vás prakticky zaškolíme – ukážeme všechny funkce celé rodině, nastavíme systém podle vašich zvyklostí a poskytneme přístupné návody.' },
+    { number: '05', title: 'Podpora', description: 'Nezapomínáme na vás ani potom. Záruční servis, technická podpora a pomoc s rozšířením systému v budoucnosti.' },
   ],
   sk: [
-    { number: '01', title: 'Konzultácia', description: 'Zistíme vaše potreby, zmapujeme priestor a preberieme možnosti. Bez záväzkov a zadarmo.' },
-    { number: '02', title: 'Návrh', description: 'Vytvoríme detailný projekt so špecifikáciou technológií, rozpočtom a harmonogramom realizácie.' },
-    { number: '03', title: 'Realizácia', description: 'Profesionálna inštalácia našimi skúsenými technikmi. Čistá práca, dodržanie termínov a precízne prevedenie.' },
-    { number: '04', title: 'Podpora', description: 'Nepretržitá technická podpora, pravidelná údržba systémov a aktualizácie podľa nových technológií.' },
+    { number: '01', title: 'Úvod. konzultácia', description: 'Stretneme sa priamo u vás doma alebo online. Diskutujeme o vašom životnom štýle, identifikujeme priestory na automatizáciu a vysvetlíme možnosti bez technického žargónu.' },
+    { number: '02', title: 'Návrh riešenia', description: 'Pripravíme návrh riešenia presne na mieru vášmu domovu. Detailný plán systému, optimálne zariadenia v rámci rozpočtu a transparentná cenová kalkulácia.' },
+    { number: '03', title: 'Inštalácia', description: 'Profesionálna inštalácia s minimálnym zásahom do interiéru. Certifikované komponenty, čistota počas realizácie a otestovanie každej funkcie pred odovzdaním.' },
+    { number: '04', title: 'Zaškolenie', description: 'Po dokončení vás prakticky zaškolíme – ukážeme všetky funkcie celej rodine, nastavíme systém podľa vašich zvykov a poskytneme prístupné návody.' },
+    { number: '05', title: 'Podpora', description: 'Nezabúdame na vás ani potom. Záručný servis, technická podpora a pomoc s rozšírením systému v budúcnosti.' },
   ],
   en: [
-    { number: '01', title: 'Consultation', description: 'We learn your needs, survey the space, and discuss options. No obligations, completely free.' },
-    { number: '02', title: 'Design', description: 'We create a detailed project with technology specs, budget, and implementation timeline.' },
-    { number: '03', title: 'Installation', description: 'Professional installation by our experienced technicians. Clean work, on schedule, precise execution.' },
-    { number: '04', title: 'Support', description: 'Ongoing technical support, regular system maintenance, and updates with the latest technologies.' },
+    { number: '01', title: 'Consultation', description: 'We meet at your home or online. We discuss your lifestyle, identify spaces for automation, and explain options without technical jargon.' },
+    { number: '02', title: 'Solution Design', description: 'We prepare a tailored solution for your home. A detailed system plan, optimal devices within your budget, and a transparent price quote.' },
+    { number: '03', title: 'Installation', description: 'Professional installation with minimal impact on your interior. Certified components, cleanliness during the work, and every function tested before handover.' },
+    { number: '04', title: 'Training', description: 'After completion, we train you hands-on – we show all functions to the whole family, configure the system to your habits, and provide easy-to-follow guides.' },
+    { number: '05', title: 'Support', description: 'We don\'t forget about you afterwards. Warranty service, technical support, and help with expanding your system in the future.' },
   ],
 };
 

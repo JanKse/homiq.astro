@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocale, useTranslations } from '../../i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<BaseLayout title={t('privacy.title')} description={t('seo.privacy.description')} pageName="privacy">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800">
+    <div class="container-narrow py-20 md:py-28 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">{t('privacy.title')}</h1>
+      <p class="text-lg text-primary-200 max-w-2xl mx-auto">{t('privacy.subtitle')}</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section-padding">
+    <div class="container-narrow max-w-3xl prose prose-lg dark:prose-invert mx-auto">
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">{t('privacy.lastUpdated')}</p>
+
+      <h2>{t('privacy.section1.title')}</h2>
+      <p>{t('privacy.section1.text')}</p>
+
+      <h2>{t('privacy.section2.title')}</h2>
+      <p>{t('privacy.section2.text')}</p>
+
+      <h2>{t('privacy.section3.title')}</h2>
+      <p>{t('privacy.section3.text')}</p>
+
+      <h2>{t('privacy.section4.title')}</h2>
+      <p>{t('privacy.section4.text')}</p>
+
+      <h2>{t('privacy.section5.title')}</h2>
+      <p>{t('privacy.section5.text')}</p>
+
+      <h2>{t('privacy.section6.title')}</h2>
+      <p>{t('privacy.section6.text')}</p>
+    </div>
+  </section>
+</BaseLayout>

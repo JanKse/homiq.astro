@@ -2,14 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceCard from '../ServiceCard.astro';
 import StatItem from '../StatItem.astro';
-import TestimonialCard from '../TestimonialCard.astro';
 import { getLocale, useTranslations, getLocalizedPath } from '../../i18n/utils';
-import { getServices, getTestimonials, getHowItWorks } from '../../i18n/data';
+import { getServices, getHowItWorks } from '../../i18n/data';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const services = getServices(locale);
-const testimonials = getTestimonials(locale);
 const steps = getHowItWorks(locale);
 const servicesPath = getLocalizedPath('services', locale);
 const contactPath = getLocalizedPath('contact', locale);
@@ -43,10 +41,10 @@ const contactPath = getLocalizedPath('contact', locale);
     <div class="container-narrow">
       <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 p-8 md:p-10">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <StatItem value="200+" label={t('home.stats.projects')} />
-          <StatItem value="98%" label={t('home.stats.satisfaction')} />
-          <StatItem value="10+" label={t('home.stats.years')} />
-          <StatItem value="24/7" label={t('home.stats.support')} />
+          <StatItem value="HA" label={t('home.stats.projects')} />
+          <StatItem value="Open" label={t('home.stats.satisfaction')} />
+          <StatItem value="100%" label={t('home.stats.years')} />
+          <StatItem value="Brno" label={t('home.stats.support')} />
         </div>
       </div>
     </div>
@@ -76,31 +74,75 @@ const contactPath = getLocalizedPath('contact', locale);
         <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">{t('home.howItWorks.title')}</h2>
         <p class="text-gray-500 dark:text-gray-400">{t('home.howItWorks.subtitle')}</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {steps.map((step) => (
-          <div class="text-center">
-            <div class="w-14 h-14 bg-primary-600 text-white rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-4">
-              {step.number}
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
+        <!-- Left steps: 01, 02 -->
+        <div class="space-y-10">
+          {steps.slice(0, 2).map((step) => (
+            <div class="text-center lg:text-right">
+              <div class="w-12 h-12 bg-primary-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mx-auto lg:ml-auto lg:mr-0 mb-3">
+                {step.number}
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">{step.title}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{step.description}</p>
             </div>
-            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{step.title}</h3>
-            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{step.description}</p>
+          ))}
+        </div>
+        <!-- Center image -->
+        <div class="flex flex-col items-center">
+          <div class="w-full aspect-[3/4] max-w-xs bg-gray-200 dark:bg-gray-700 rounded-2xl flex items-center justify-center overflow-hidden">
+            <svg class="w-20 h-20 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4" />
+            </svg>
           </div>
-        ))}
+          <!-- Step 03 below image -->
+          <div class="text-center mt-6">
+            <div class="w-12 h-12 bg-primary-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mx-auto mb-3">
+              {steps[2].number}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">{steps[2].title}</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{steps[2].description}</p>
+          </div>
+        </div>
+        <!-- Right steps: 04, 05 -->
+        <div class="space-y-10">
+          {steps.slice(3, 5).map((step) => (
+            <div class="text-center lg:text-left">
+              <div class="w-12 h-12 bg-primary-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mx-auto lg:mr-auto lg:ml-0 mb-3">
+                {step.number}
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">{step.title}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{step.description}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- Our Vision -->
   <section class="section-padding">
     <div class="container-narrow">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">{t('home.testimonials.label')}</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">{t('home.testimonials.title')}</h2>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">{t('home.vision.label')}</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">{t('home.vision.title')}</h2>
+        <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-8">{t('home.vision.subtitle')}</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {testimonials.map((item) => (
-          <TestimonialCard name={item.name} text={item.text} rating={item.rating} />
-        ))}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="text-4xl mb-4">🔓</div>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{t('home.vision.open.title')}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t('home.vision.open.text')}</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-4xl mb-4">💰</div>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{t('home.vision.affordable.title')}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t('home.vision.affordable.text')}</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-4xl mb-4">🏠</div>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{t('home.vision.local.title')}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t('home.vision.local.text')}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -115,12 +157,12 @@ const contactPath = getLocalizedPath('contact', locale);
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 md:gap-8 items-start justify-items-center">
         {[
+          { src: '/tech/homeassistant.svg', name: 'Home Assistant', wide: false },
           { src: '/tech/zigbee.svg', name: 'Zigbee', wide: false },
           { src: '/tech/matter.svg', name: 'Matter', wide: true },
           { src: '/tech/zwave.svg', name: 'Z-Wave', wide: true },
           { src: '/tech/modbus.svg', name: 'Modbus', wide: true },
           { src: '/tech/mqtt.svg', name: 'MQTT', wide: false },
-          { src: '/tech/homeassistant.svg', name: 'Home Assistant', wide: false },
           { src: '/tech/nodered.svg', name: 'Node-RED', wide: false },
           { src: '/tech/googlehome.svg', name: 'Google Home', wide: false },
           { src: '/tech/applehome.svg', name: 'Apple HomeKit', wide: false },
