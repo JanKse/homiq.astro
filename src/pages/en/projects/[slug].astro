@@ -1,0 +1,15 @@
+---
+import ProjectDetailPage from '../../../components/pages/ProjectDetailPage.astro';
+import { getProjects } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  const projects = getProjects('en');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ProjectDetailPage projectSlug={slug} />

@@ -60,7 +60,7 @@ const contactPath = getLocalizedPath('contact', locale);
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((s) => (
-          <ServiceCard icon={s.icon} title={s.title} description={s.description} href={`${servicesPath}#${s.id}`} />
+          <ServiceCard icon={s.icon} title={s.title} description={s.description} href={`${servicesPath}/${s.id}`} />
         ))}
       </div>
     </div>

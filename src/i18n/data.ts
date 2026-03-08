@@ -10,9 +10,11 @@ export interface ServiceItem {
 }
 
 export interface ProjectItem {
+  slug: string;
   title: string;
   category: string;
   description: string;
+  detailedDescription: string;
   tags: string[];
 }
 
@@ -153,13 +155,13 @@ const services: Record<Locale, ServiceItem[]> = {
 
 const projects: Record<Locale, ProjectItem[]> = {
   cs: [
-    { title: 'Demo: Chytrá domácnost s Home Assistant', category: 'Ukázka', description: 'Naše demo prostředí – kompletní smart home řešení postavené na Home Assistant. Osvětlení, senzory, automatizace a hlasové ovládání.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
+    { slug: 'demo-home-assistant', title: 'Demo: Chytrá domácnost s Home Assistant', category: 'Ukázka', description: 'Naše demo prostředí – kompletní smart home řešení postavené na Home Assistant. Osvětlení, senzory, automatizace a hlasové ovládání.', detailedDescription: 'Naše demo prostředí představuje kompletní smart home řešení postavené na platformě Home Assistant. Zahrnuje chytré osvětlení řízené přes Zigbee, pohybové a teplotní senzory, automatizační scénáře v Node-RED a hlasové ovládání přes Google Home. Celý systém běží lokálně na Home Assistant serveru bez závislosti na cloudu. Demo slouží jako ukázka možností pro potenciální klienty a je neustále rozšiřováno o nové integrace a funkce.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
   sk: [
-    { title: 'Demo: Inteligentná domácnosť s Home Assistant', category: 'Ukážka', description: 'Naše demo prostredie – kompletné smart home riešenie postavené na Home Assistant. Osvetlenie, senzory, automatizácia a hlasové ovládanie.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
+    { slug: 'demo-home-assistant', title: 'Demo: Inteligentná domácnosť s Home Assistant', category: 'Ukážka', description: 'Naše demo prostredie – kompletné smart home riešenie postavené na Home Assistant. Osvetlenie, senzory, automatizácia a hlasové ovládanie.', detailedDescription: 'Naše demo prostredie predstavuje kompletné smart home riešenie postavené na platforme Home Assistant. Zahŕňa inteligentné osvetlenie riadené cez Zigbee, pohybové a teplotné senzory, automatizačné scenáre v Node-RED a hlasové ovládanie cez Google Home. Celý systém beží lokálne na Home Assistant serveri bez závislosti na cloude. Demo slúži ako ukážka možností pre potenciálnych klientov a je neustále rozširované o nové integrácie a funkcie.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
   en: [
-    { title: 'Demo: Smart Home with Home Assistant', category: 'Showcase', description: 'Our demo environment – a complete smart home solution built on Home Assistant. Lighting, sensors, automation, and voice control.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
+    { slug: 'demo-home-assistant', title: 'Demo: Smart Home with Home Assistant', category: 'Showcase', description: 'Our demo environment – a complete smart home solution built on Home Assistant. Lighting, sensors, automation, and voice control.', detailedDescription: 'Our demo environment showcases a complete smart home solution built on the Home Assistant platform. It includes smart lighting controlled via Zigbee, motion and temperature sensors, automation scenarios in Node-RED, and voice control through Google Home. The entire system runs locally on a Home Assistant server with no cloud dependency. The demo serves as a showcase of possibilities for potential clients and is continuously expanded with new integrations and features.', tags: ['Home Assistant', 'Zigbee', 'Matter', 'Node-RED'] },
   ],
 };
 
@@ -299,7 +301,9 @@ const faq: Record<Locale, FaqItem[]> = {
 };
 
 export function getServices(locale: Locale) { return services[locale]; }
+export function getServiceBySlug(locale: Locale, slug: string) { return services[locale].find(s => s.id === slug); }
 export function getProjects(locale: Locale) { return projects[locale]; }
+export function getProjectBySlug(locale: Locale, slug: string) { return projects[locale].find(p => p.slug === slug); }
 export function getTestimonials(locale: Locale) { return testimonials[locale]; }
 export function getHowItWorks(locale: Locale) { return howItWorks[locale]; }
 export function getAboutValues(locale: Locale) { return aboutValues[locale]; }

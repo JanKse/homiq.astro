@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocale, useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { getProjectBySlug, getProjects } from '../../i18n/data';
+
+export interface Props {
+  projectSlug: string;
+}
+
+const { projectSlug } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const project = getProjectBySlug(locale, projectSlug);
+const allProjects = getProjects(locale);
+const contactPath = getLocalizedPath('contact', locale);
+const projectsPath = getLocalizedPath('projects', locale);
+
+if (!project) {
+  return Astro.redirect('/404');
+}
+
+const otherProjects = allProjects.filter(p => p.slug !== projectSlug);
+---
+
+<BaseLayout title={`${project.title} | HOMIQ Systems`} description={project.detailedDescription.slice(0, 160)} pageName="projects">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800">
+    <div class="container-narrow py-20 md:py-28">
+      <a href={projectsPath} class="inline-flex items-center text-sm text-primary-300 hover:text-white transition-colors mb-6">
+        <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        {t('projectDetail.backToProjects')}
+      </a>
+      <p class="text-sm font-semibold text-primary-300 uppercase tracking-wider mb-3">{project.category}</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6">{project.title}</h1>
+      <div class="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span class="px-3 py-1 text-sm font-medium bg-white/10 text-primary-200 rounded-full">{tag}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Content -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+          <!-- Image Placeholder -->
+          <div class="bg-gray-100 dark:bg-gray-800 rounded-2xl aspect-video flex items-center justify-center mb-10">
+            <svg class="w-16 h-16 text-gray-300 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">{t('projectDetail.about')}</h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg mb-10">{project.detailedDescription}</p>
+
+          <!-- Technologies Used -->
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">{t('projectDetail.technologies')}</h2>
+          <div class="flex flex-wrap gap-3">
+            {project.tags.map((tag) => (
+              <span class="px-4 py-2 text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl">{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+          <!-- CTA Card -->
+          <div class="sticky top-24 bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-800 rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">{t('projectDetail.interested')}</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{t('projectDetail.ctaText')}</p>
+            <a href={contactPath} class="btn-primary w-full text-center text-sm">{t('nav.consultation')}</a>
+          </div>
+
+          <!-- Other Projects -->
+          {otherProjects.length > 0 && (
+            <div class="mt-8">
+              <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">{t('projectDetail.otherProjects')}</h3>
+              <div class="space-y-3">
+                {otherProjects.map((p) => (
+                  <a href={`${projectsPath}/${p.slug}`} class="block p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{p.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

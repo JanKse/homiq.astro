@@ -7,6 +7,7 @@ const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const services = getServices(locale);
 const contactPath = getLocalizedPath('contact', locale);
+const servicesPath = getLocalizedPath('services', locale);
 ---
 
 <BaseLayout title={t('nav.services')} description={t('seo.services.description')} pageName="services">
@@ -41,6 +42,12 @@ const contactPath = getLocalizedPath('contact', locale);
                   </li>
                 ))}
               </ul>
+              <a href={`${servicesPath}/${service.id}`} class="inline-flex items-center mt-6 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                {t('shared.learnMore')}
+                <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
             <div class:list={['bg-gray-100 dark:bg-gray-800 rounded-2xl aspect-video flex items-center justify-center', i % 2 === 1 && 'lg:order-1']}>
               <span class="text-6xl">{service.icon}</span>
